@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黃瑄凱 | 作品集 Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .sidebar { min-height: 100vh; background: #212529; color: white; padding-top: 20px; }
+        .sidebar a { color: #adb5bd; text-decoration: none; display: block; padding: 10px 20px; }
+        .sidebar a:hover { background: #343a40; color: white; }
+        .sidebar .active { color: #fff; background: #0d6efd; }
+        .content-section { padding: 40px; display: none; }
+        .content-section.active { display: block; }
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        @media (max-width: 768px) { .sidebar { min-height: auto; } }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+        <nav class="col-md-3 col-lg-2 sidebar">
+            <h4 class="text-center mb-4">作品集分類</h4>
+            <a href="#" class="nav-link active" onclick="showSection('home')">🏠 個人總覽</a>
+            <a href="#" class="nav-link" onclick="showSection('edge-ai')">🚀 邊緣計算 (Jetson Nano)</a>
+            <a href="#" class="nav-link" onclick="showSection('rl')">🤖 強化學習 (GRRL)</a>
+            <a href="#" class="nav-link" onclick="showSection('firmware')">💻 韌體開發 (C/C++)</a>
+        </nav>
+
+        <main class="col-md-9 col-lg-10">
+            
+            <section id="home" class="content-section active">
+                <h2>您好，我是黃瑄凱</h2>
+                <p class="lead">畢業於中山大學電機所，專長為嵌入式 AI 系統開發與強化學習演算法優化。</p>
+                <hr>
+                <h5>核心技術：</h5>
+                <ul>
+                    <li>嵌入式系統：NVIDIA Jetson Nano, TensorRT, ROS</li>
+                    <li>人工智慧：YOLOv8, 強化學習 (RL), GNN</li>
+                    <li>程式語言：C/C++, Python (韌體開發與模型實作)</li>
+                </ul>
+            </section>
+
+            <section id="edge-ai" class="content-section">
+                <h2>邊緣計算 (Edge AI) 作品</h2>
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h4 class="card-title">Jetson Nano + YOLOv8 視覺追隨系統</h4>
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/你的影片ID" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                        <p><strong>專案描述：</strong> 透過 TensorRT 加速 YOLOv8 模型，在 Jetson Nano 上實現即時物件偵測，並結合 ROS 控制模擬器/實體設備進行追隨。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="rl" class="content-section">
+                <h2>強化學習 (Reinforcement Learning)</h2>
+                <h4>GRRL 演算法 - StarCraft 環境優化</h4>
+                <p>碩士論文成果，達成 <strong>97% 勝率</strong>，大幅領先傳統 DQN 模型。結合圖關係網路（GRN）處理複雜的多代理人協作任務。</p>
+                <div class="alert alert-info">相關程式碼已託管於 GitHub 私人/公開倉庫。</div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<script>
+    function showSection(sectionId) {
+        // 隱藏所有區塊
+        document.querySelectorAll('.content-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        // 取消選單所有 active 狀態
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.remove('active');
+        });
+        // 顯示點選的區塊
+        document.getElementById(sectionId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
